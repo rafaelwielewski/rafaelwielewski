@@ -21,9 +21,9 @@ special:     backends that move money · AI agents
 |:-:|---|---|
 | 🐍 | Python / FastAPI | ▰▰▰▰▰▰▰▰▰▰▱ |
 | 🐘 | PHP | ▰▰▰▰▰▰▰▰▰▱▱ |
-| 🟦 | TypeScript / Node | ▰▰▰▰▰▰▰▰▱▱▱ |
 | 💙 | Flutter | ▰▰▰▰▰▰▰▰▰▱▱ |
 | ☁️ | GCP / AWS | ▰▰▰▰▰▰▰▰▰▱▱ |
+| 🟦 | TypeScript / Node | ▰▰▰▰▰▰▰▰▱▱▱ |
 | 🤖 | LLM agents / MCP | ▰▰▰▰▰▰▰▱▱▱▱ ⬆️ leveling fast |
 
 <p align="center">
