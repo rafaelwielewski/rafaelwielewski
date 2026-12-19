@@ -110,6 +110,19 @@ def collect(token):
                 langs[edge["node"]["name"]] += share
                 langs_by_window[year_end.date().isoformat()][edge["node"]["name"]] += share
         year_start = year_end
+
+    # Languages: only the last 12 months, so the card shows the current loadout.
+    recent = defaultdict(float)
+    c = gql(token, {"from": (now - dt.timedelta(days=365)).isoformat(), "to": now.isoformat()})["contributionsCollection"]
+    for item in c["commitContributionsByRepository"]:
+        repo = item["repository"]
+        if repo["isFork"] or not repo["languages"]["totalSize"]:
+            continue
+        weight = item["contributions"]["totalCount"]
+        total = repo["languages"]["totalSize"]
+        for edge in repo["languages"]["edges"]:
+            recent[edge["node"]["name"]] += weight * edge["size"] / total
+    langs = recent
     return {
         "since": start.year,
         "totals": dict(totals),
@@ -223,7 +236,7 @@ def card_langs(d):
 </style>
 <defs><clipPath id="r"><rect x="40" y="52" width="760" height="12" rx="6"/></clipPath></defs>
 <rect width="{w}" height="{h}" rx="10" fill="{THEME["bg"]}"/>
-<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="{THEME["gold"]}" letter-spacing="3">⚔️ EQUIPPED WEAPONS · most used languages</text>
+<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="{THEME["gold"]}" letter-spacing="3">⚔️ EQUIPPED WEAPONS · most used languages, last 12 months</text>
 <rect x="40" y="52" width="760" height="12" rx="6" fill="{THEME["panel"]}"/>
 <g clip-path="url(#r)">{"".join(segs)}</g>
 {"".join(cells)}
