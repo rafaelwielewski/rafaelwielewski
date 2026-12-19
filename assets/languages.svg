@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120" viewBox="0 0 840 120">
+<style>
+.k{font-family:'Courier New',monospace;font-size:14px;font-weight:700;fill:#F5E6C8}
+.p{font-weight:400;fill:#C9B48F}
+</style>
+<defs><clipPath id="r"><rect x="40" y="52" width="760" height="14" rx="7"/></clipPath></defs>
+<rect width="840" height="120" rx="10" fill="#2B1D0E"/>
+<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="#FFD34E" letter-spacing="3">⚒️ MOST USED LANGUAGES</text>
+<rect x="40" y="52" width="760" height="14" rx="7" fill="#3B2812"/>
+<g clip-path="url(#r)"><rect x="40.0" y="52" width="311.6" height="14" fill="#FFD34E"/><rect x="351.6" y="52" width="205.2" height="14" fill="#E8A33D"/><rect x="556.8" y="52" width="106.4" height="14" fill="#C8742B"/><rect x="663.2" y="52" width="76.0" height="14" fill="#9C5A1E"/><rect x="739.2" y="52" width="38.0" height="14" fill="#7A4515"/></g>
+<circle cx="46" cy="92" r="6" fill="#FFD34E"/><text x="58" y="97" class="k">Python <tspan class="p">41%</tspan></text><circle cx="198" cy="92" r="6" fill="#E8A33D"/><text x="210" y="97" class="k">PHP <tspan class="p">27%</tspan></text><circle cx="350" cy="92" r="6" fill="#C8742B"/><text x="362" y="97" class="k">Dart <tspan class="p">14%</tspan></text><circle cx="502" cy="92" r="6" fill="#9C5A1E"/><text x="514" y="97" class="k">TypeScript <tspan class="p">10%</tspan></text><circle cx="654" cy="92" r="6" fill="#7A4515"/><text x="666" y="97" class="k">JavaScript <tspan class="p">5%</tspan></text>
+</svg>
