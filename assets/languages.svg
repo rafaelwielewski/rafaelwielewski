@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196">
-<style>
-.s{font-family:'Courier New',monospace;font-size:12px;font-weight:700;fill:#C9B48F;letter-spacing:1px}
-.k{font-family:'Courier New',monospace;font-size:18px;font-weight:700;fill:#FFD34E}
-.p{font-family:'Courier New',monospace;font-size:12px}
-</style>
-<defs><clipPath id="r"><rect x="40" y="52" width="760" height="12" rx="6"/></clipPath></defs>
-<rect width="840" height="196" rx="10" fill="#2B1D0E"/>
-<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="#FFD34E" letter-spacing="3">⚔️ EQUIPPED WEAPONS · most used languages</text>
-<rect x="40" y="52" width="760" height="12" rx="6" fill="#3B2812"/>
-<g clip-path="url(#r)"><rect x="40.0" y="52" width="311.6" height="12" fill="#FFD34E"/><rect x="351.6" y="52" width="205.2" height="12" fill="#E8A33D"/><rect x="556.8" y="52" width="106.4" height="12" fill="#C8742B"/><rect x="663.2" y="52" width="76.0" height="12" fill="#9C5A1E"/><rect x="739.2" y="52" width="38.0" height="12" fill="#7A4515"/></g>
-<rect x="40" y="80" width="142" height="100" rx="8" fill="#3B2812" stroke="#FFD34E"/><text x="111" y="102" text-anchor="middle" class="s">🗡️ MAIN HAND</text><text x="111" y="138" text-anchor="middle" class="k">Python</text><text x="111" y="164" text-anchor="middle" class="p" fill="#F5E6C8">41% of battles</text><rect x="194" y="80" width="142" height="100" rx="8" fill="#3B2812" stroke="#E8A33D"/><text x="266" y="102" text-anchor="middle" class="s">🛡️ OFF-HAND</text><text x="266" y="138" text-anchor="middle" class="k">PHP</text><text x="266" y="164" text-anchor="middle" class="p" fill="#F5E6C8">27% of battles</text><rect x="349" y="80" width="142" height="100" rx="8" fill="#3B2812" stroke="#C8742B"/><text x="420" y="102" text-anchor="middle" class="s">🏹 RANGED</text><text x="420" y="138" text-anchor="middle" class="k">Dart</text><text x="420" y="164" text-anchor="middle" class="p" fill="#F5E6C8">14% of battles</text><rect x="503" y="80" width="142" height="100" rx="8" fill="#3B2812" stroke="#9C5A1E"/><text x="574" y="102" text-anchor="middle" class="s">🔮 SPELL</text><text x="574" y="138" text-anchor="middle" class="k">TypeScript</text><text x="574" y="164" text-anchor="middle" class="p" fill="#F5E6C8">10% of battles</text><rect x="658" y="80" width="142" height="100" rx="8" fill="#3B2812" stroke="#7A4515"/><text x="729" y="102" text-anchor="middle" class="s">💍 TRINKET</text><text x="729" y="138" text-anchor="middle" class="k">JavaScript</text><text x="729" y="164" text-anchor="middle" class="p" fill="#F5E6C8">5% of battles</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120" viewBox="0 0 840 120"><rect width="840" height="120" rx="10" fill="#2B1D0E"/><text x="420" y="68" text-anchor="middle" font-family="Courier New,monospace" font-size="18" font-weight="700" fill="#FFD34E">🔮 Summoning stats... come back soon</text></svg>
