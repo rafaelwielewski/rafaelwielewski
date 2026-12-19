@@ -184,36 +184,45 @@ def card_trophies(d):
 LANG_COLORS = ["#FFD34E", "#E8A33D", "#C8742B", "#9C5A1E", "#7A4515"]
 
 
+SLOTS = [("🗡️", "MAIN HAND"), ("🛡️", "OFF-HAND"), ("🏹", "RANGED"), ("🔮", "SPELL"), ("💍", "TRINKET")]
+
+
 def card_langs(d):
-    """Small 'most used' card: one stacked bar + legend, no empty bars."""
+    """'Equipped weapons': the most used languages as an RPG loadout."""
     langs = {k: v for k, v in d["langs"].items() if k not in IGNORED_LANGS}
     total = sum(langs.values()) or 1
-    top = sorted(langs.items(), key=lambda kv: kv[1], reverse=True)[:TOP_LANGS]
-    w, h = 840, 120
+    top = sorted(langs.items(), key=lambda kv: kv[1], reverse=True)[:len(SLOTS)]
+    w, h = 840, 196
+    gap = 12
+    cw = (w - 80 - gap * (len(top) - 1)) / max(len(top), 1)
     x, bar_w = 40.0, 760
-    segs, legend = [], []
+    segs, cells = [], []
     for i, (name, value) in enumerate(top):
         pct = value / total
-        seg = bar_w * pct
         color = LANG_COLORS[i % len(LANG_COLORS)]
-        segs.append(f'<rect x="{x:.1f}" y="52" width="{seg:.1f}" height="14" fill="{color}"/>')
-        x += seg
-        lx = 40 + i * (760 / len(top))
-        legend.append(
-            f'<circle cx="{lx + 6:.0f}" cy="92" r="6" fill="{color}"/>'
-            f'<text x="{lx + 18:.0f}" y="97" class="k">{escape(name)} <tspan class="p">{pct * 100:.0f}%</tspan></text>'
+        segs.append(f'<rect x="{x:.1f}" y="52" width="{bar_w * pct:.1f}" height="12" fill="{color}"/>')
+        x += bar_w * pct
+        icon, slot = SLOTS[i]
+        cx = 40 + i * (cw + gap)
+        mid = cx + cw / 2
+        cells.append(
+            f'<rect x="{cx:.0f}" y="80" width="{cw:.0f}" height="100" rx="8" fill="{THEME["panel"]}" stroke="{color}"/>'
+            f'<text x="{mid:.0f}" y="102" text-anchor="middle" class="s">{icon} {slot}</text>'
+            f'<text x="{mid:.0f}" y="138" text-anchor="middle" class="k">{escape(name)}</text>'
+            f'<text x="{mid:.0f}" y="164" text-anchor="middle" class="p" fill="{THEME["text"]}">{pct * 100:.0f}% of battles</text>'
         )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <style>
-.k{{font-family:'Courier New',monospace;font-size:14px;font-weight:700;fill:{THEME["text"]}}}
-.p{{font-weight:400;fill:{THEME["muted"]}}}
+.s{{font-family:'Courier New',monospace;font-size:12px;font-weight:700;fill:{THEME["muted"]};letter-spacing:1px}}
+.k{{font-family:'Courier New',monospace;font-size:18px;font-weight:700;fill:{THEME["gold"]}}}
+.p{{font-family:'Courier New',monospace;font-size:12px}}
 </style>
-<defs><clipPath id="r"><rect x="40" y="52" width="760" height="14" rx="7"/></clipPath></defs>
+<defs><clipPath id="r"><rect x="40" y="52" width="760" height="12" rx="6"/></clipPath></defs>
 <rect width="{w}" height="{h}" rx="10" fill="{THEME["bg"]}"/>
-<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="{THEME["gold"]}" letter-spacing="3">⚒️ MOST USED LANGUAGES</text>
-<rect x="40" y="52" width="760" height="14" rx="7" fill="{THEME["panel"]}"/>
+<text x="40" y="34" font-family="Courier New,monospace" font-size="14" font-weight="700" fill="{THEME["gold"]}" letter-spacing="3">⚔️ EQUIPPED WEAPONS · most used languages</text>
+<rect x="40" y="52" width="760" height="12" rx="6" fill="{THEME["panel"]}"/>
 <g clip-path="url(#r)">{"".join(segs)}</g>
-{"".join(legend)}
+{"".join(cells)}
 </svg>
 '''
 
