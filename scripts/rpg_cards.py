@@ -86,6 +86,7 @@ def collect(token):
     totals = defaultdict(int)
     days = {}
     langs = defaultdict(float)
+    langs_by_window = defaultdict(lambda: defaultdict(float))
     year_start = start
     while year_start < now:
         year_end = min(year_start + dt.timedelta(days=365), now)
@@ -105,13 +106,16 @@ def collect(token):
             weight = item["contributions"]["totalCount"]
             total = repo["languages"]["totalSize"]
             for edge in repo["languages"]["edges"]:
-                langs[edge["node"]["name"]] += weight * edge["size"] / total
+                share = weight * edge["size"] / total
+                langs[edge["node"]["name"]] += share
+                langs_by_window[year_end.date().isoformat()][edge["node"]["name"]] += share
         year_start = year_end
     return {
         "since": start.year,
         "totals": dict(totals),
         "streak": streaks(days),
         "langs": dict(langs),
+        "langs_by_window": {k: dict(v) for k, v in langs_by_window.items()},
     }
 
 
@@ -240,6 +244,11 @@ def main():
         f.write(card_trophies(data))
     with open(os.path.join(OUT, "languages.svg"), "w") as f:
         f.write(card_langs(data))
+    for window, wl in sorted(data.get("langs_by_window", {}).items()):
+        wl = {k: v for k, v in wl.items() if k not in IGNORED_LANGS}
+        tot = sum(wl.values()) or 1
+        top = sorted(wl.items(), key=lambda kv: kv[1], reverse=True)[:6]
+        print(f"window ending {window}: " + ", ".join(f"{k} {v / tot * 100:.0f}%" for k, v in top))
     t = data["totals"]
     print(f"ok: {t['contributions']} contributions, {t['commits']} commits, "
           f"{t['prs']} PRs, {len(data['langs'])} languages, hidden={t['hidden']}")
